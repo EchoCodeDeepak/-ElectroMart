@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --color-primary: #0f172a;
+  --color-secondary: #3b82f6;
+  --color-accent: #10b981;
+
+  /* Navbar Custom Colors */
+  --navbar-bg: oklch(99% 0.02 260);
+  --navbar-glass: oklch(98% 0.01 260 / 0.8);
+  --search-bg: oklch(100% 0 0 / 0.1);
+}
+
+/* Navbar Glassmorphism */
+@layer components {
+  .site-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-block {
+    @apply py-14 md:py-16;
+  }
+
+  .navbar-glass {
+    @apply bg-white/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm;
+  }
+
+  .search-input {
+    @apply w-full px-5 py-3 bg-gray-50 border border-gray-200 rounded-2xl text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-secondary focus:ring-4 focus:ring-secondary/15 transition-all duration-300;
+  }
+
+  .icon-hover {
+    @apply p-2 rounded-xl hover:bg-blue-50 hover:text-secondary transition-all duration-200;
+  }
+
+  .dropdown-glass {
+    @apply bg-white border border-gray-200 shadow-xl rounded-2xl;
+  }
+
+  /* Classic Navbar - Fixed height to prevent layout shift */
+  .navbar-classic {
+    @apply h-14 lg:h-[70px] py-2.5 md:py-3;
+  }
+
+  /* Smooth scroll transition for navbar */
+  .navbar-scroll-transition {
+    @apply transition-all duration-300 ease-in-out;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+/* Animations */
+@layer utilities {
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+    }
+  }
+
+  @keyframes fade-in-scale {
+    0% {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .fade-in-scale {
+    animation: fade-in-scale 180ms ease-out;
+  }
+
+  /* Scroll Shrink */
+  .navbar-shrink {
+    @apply h-14 md:h-16 py-2 md:py-3;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-gray-200 animate-pulse rounded;
+  }
+
+  .skeleton-line {
+    @apply h-4 w-3/4;
+  }
+
+  .skeleton-img {
+    @apply h-16 w-16;
+  }
+
+  /* Search Dropdown */
+  .search-item {
+    @apply flex items-center gap-3 p-4 hover:bg-gray-50 rounded-xl transition-colors cursor-pointer;
+  }
+
+  /* Cart Item */
+  .cart-item-mini {
+    @apply grid grid-cols-[64px_1fr_auto] gap-3 p-3 hover:bg-gray-50 rounded-xl;
+  }
+}
+
+/* Dark Mode Navbar */
+.dark .navbar-glass {
+  @apply bg-white/95 border-gray-200/80 shadow-sm;
+}
+
+.dark .search-input {
+  @apply bg-gray-50 border-gray-200 text-gray-800 placeholder:text-gray-400 focus:border-secondary focus:ring-secondary/15;
+}
+
+.dark .dropdown-glass {
+  @apply bg-white border-gray-200;
+}

@@ -1,0 +1,51 @@
+@extends('admin.layout')
+
+@section('title', 'Create Category')
+
+@section('content')
+<div class="page-shell">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Create Category</h1>
+            <p class="page-subtitle">Create clean category structures using the same reusable form and action system as every other admin page.</p>
+        </div>
+        <a href="{{ route('admin.categories.index') }}" class="btn-secondary btn-soft px-6 py-3">
+            <i class="fas fa-arrow-left text-sm"></i>
+            <span>Back to Categories</span>
+        </a>
+    </div>
+
+    <div class="admin-panel max-w-4xl">
+        <div class="panel-body">
+            <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data" class="form-grid">
+                @csrf
+                <div class="field-group">
+                    <label for="name" class="field-label">Category Name</label>
+                    <input type="text" id="name" name="name" value="{{ old('name') }}" class="field-input @error('name') field-error @enderror" required>
+                    @error('name')<p class="field-message">{{ $message }}</p>@enderror
+                </div>
+
+                <div class="field-group">
+                    <label for="description" class="field-label">Description</label>
+                    <textarea id="description" name="description" rows="5" class="field-textarea @error('description') field-error @enderror" required>{{ old('description') }}</textarea>
+                    @error('description')<p class="field-message">{{ $message }}</p>@enderror
+                </div>
+
+                <div class="field-group">
+                    <label for="image" class="field-label">Category Image</label>
+                    <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" class="field-input">
+                    @error('image')<p class="field-message">{{ $message }}</p>@enderror
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-6">
+                    <a href="{{ route('admin.categories.index') }}" class="btn-secondary btn-soft px-6 py-3">Cancel</a>
+                    <button type="submit" class="btn-primary btn-soft px-6 py-3 text-white">
+                        <i class="fas fa-save text-sm"></i>
+                        <span>Create Category</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endsection
